@@ -25,7 +25,9 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
-/** 用户词典管理：查看、搜索、添加、删除、导出到剪贴板、从剪贴板导入。 */
+/**
+ * 用户词典管理：查看、搜索、添加、删除、导出（到剪贴板）、导入（从剪贴板）。
+ */
 public class UserDictActivity extends Activity {
 
     private UserDict userDict;
@@ -77,7 +79,7 @@ public class UserDictActivity extends Activity {
                 int ph = (int) Ui.dp(UserDictActivity.this, 6);
                 int pv = (int) Ui.dp(UserDictActivity.this, 11);
                 tv.setPadding(ph, pv, ph, pv);
-                tv.setText(r.word + "    x" + r.freq);
+                tv.setText(r.word + "    ×" + r.freq);
                 if (face != null) tv.setTypeface(face);
                 return tv;
             }
@@ -167,7 +169,7 @@ public class UserDictActivity extends Activity {
     private void reload() {
         rows.clear();
         rows.addAll(userDict.rows(etQuery.getText().toString()));
-        if (list.getAdapter() != null) list.getAdapter().notifyDataSetChanged();
+        if (list.getAdapter() != null) ((BaseAdapter) list.getAdapter()).notifyDataSetChanged();
         tvEmpty.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
         setTitle("用户词典 · " + userDict.count() + " 条");
     }
