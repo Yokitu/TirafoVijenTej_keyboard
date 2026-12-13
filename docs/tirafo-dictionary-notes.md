@@ -1,52 +1,55 @@
 # tirafo 词典来源与待办
 
-`TiryWebsite/Tirvod/magicfont/tirafo-dictionary.json` 目前是 v1.1.0，**193 条**：原表 189 条 + `nu ivand` + `vu grupo` + `vu rat` + 漏列的系动词 `iz`。
+`TiryWebsite/Tirvod/magicfont/tirafo-dictionary.json` 现在是 **v2.0.0，190 词 / 304 个义项**，直接由《单词.xlsx》重建。0 条「待补」。
+
+## 原表结构（重要）
+
+Sheet1 是**一行一词、一列一词性**：
+
+| 列 | 表头 | 对应 pos |
+| --- | --- | --- |
+| A | 单词或短语 | `word` |
+| B | 中文翻译（附加后翻译用 ep. 表示） | `n.` / `sq.n.` |
+| C | 动词 | `v.` |
+| D | 形容词、冠词或同副词 | `ad.` / `ed.` / `ap.` |
+| E | 代词 | `r.n.` |
+| F | 连词 | `co.` |
+| G | 介词 | `em.` |
+| H | 数词 | `ni.` |
+| I | 语气词 | `iy.` |
+| J | 附加词 | `ep.` |
+| K | 缩写 | 不是义项，是该词的缩写形 → 收进 `alias` |
+
+所以一个词只要是「名词＋动词＋形容词」，就在 B/C/D 三列各写一条，词典里就是 3 个 sense，`pos` 写成 `n./v./ad.`。**190 个词里有 84 个是多词性**，义项最多的 `ret` 一条占了 9 个词性（n./v./ad./r.n./co./em./ni./iy./ep.）。
 
 ## 一词多性怎么写
 
-Tirafo 的根词大多不锁死词性，靠 `nu` / `vu` / `adu` 这些附加词转。所以：
-
-- `pos` 支持斜线组合，如 `"n./v./adj."`，目前 **24 条**是多词性；
-- `senses[]` 按词性拆义，每条 sense 自己带 `pos`，例如：
-
 ```json
-{"word": "blij", "pos": "n./v./adj.",
+{"word": "blij", "pos": "n./v./ad.",
  "senses": [{"zh": "信任，可信度", "en": "trust; credibility", "pos": "n."},
-            {"zh": "相信，信任", "en": "to trust; believe", "pos": "v."},
-            {"zh": "可信的", "en": "trustworthy", "pos": "adj."}]}
+            {"zh": "（几乎）完全信任", "en": "to trust almost completely", "pos": "v."},
+            {"zh": "（几乎）完全信任的", "en": "trusting", "pos": "ad."}]}
 ```
 
-- 由附加词生出、且意义明显不同的组合，另建一条：`nu ivand`（n. 请求）、`vu grupo`（v. 分类）、`vu rat`（v. 借）；同时把该义写回根词的 `senses`，两种写法都能查到。
+`senses[]` 按词性拆义，每条自带 `pos`；`ep` 为 true 的义只在接附加词之后成立。App 只把 `pos` 和 `senses[].zh/en` 拼成副标题，sense 里的 `pos` 当前不显示。
 
-> App 目前只把 `pos` 和 `senses[].zh/en` 拼成一行副标题，**sense 里的 `pos` 会忽略**，不影响显示；它是给以后做分词显示、或者给网站渲染用的。
+## 缩写列（K）怎么处理
 
-## 表里三个前缀的意思
+K 列的值是该词的缩写形，归到 `alias`，所以搜 `n.` / `v.` / `ad.` / `ap.` / `ed.` / `em.` / `ep.` / `co.` / `cr.` / `r.n.` / `sq.n.` / `ab.` / `ni.` / `iy.` / `rt'` 都能直接命中对应词。
 
-| 前缀 | 含义 | 词典里怎么处理 |
-| --- | --- | --- |
-| `ep.` | **该义只在接上另一个词之后才成立**。`ivand` 单独用是语气词「请、求求了」，加了 `nu` 才是名词「请求」 | 单独的词按它的独立义写，另把组合形单独建一条，两条 `note` 互相指向 |
-| `sq.` | 特有名词 | `pos` 写 `sq.n.`，并打 `sq.` 标签 |
-| `cr.` | 词组（整体成词，不能拆字面理解） | 保留整串词形，打 `cr.` 标签 |
+## 词性缩写表（沿用原表）
 
-## 数据构成（193 条）
+`n.` 名词，`sq.n.` 特有名词，`v.` 动词，`ad.` 形容词，`ap.` 副词，`ed.` 冠词，`r.n.` 代词，`co.` 连词，`em.` 介词，`ni.` 数词，`iy.` 语气词，`ep.` 附加词，`ab.` 缩写，`cr.` 词组。
 
-| 来源 | 条数 | 说明 |
-| --- | --- | --- |
-| Sheet1「中文翻译」列 | 116 | 直接当 `senses[].zh`，英文是补的翻译 |
-| Sheet2 语法示例 | 9 | `iv` 我、`niy` 你、`tem` 他们、`iz` 是、`fat` 飞、`oz` 的、`qu` 疑问词、`es` 是否、`su` 会 |
-| 构词规律推得 | 10 | `adu` `apu` `coyur` `edu` `emu` `epu` `nu` `ribanp` `sqit` `vu`：它们的 `Xä` 形在表里是词性名称，所以 X 推断为词性附加词 |
-| 附加词组合形 | 3 | `nu ivand`、`vu grupo`、`vu rat` |
-| 待补 | 56 | 表里没填释义，只存词形，`note` 写「释义待补（原表未填）」 |
+## 待你确认的几处
 
-## 已知问题
+1. `lab` / `smin` 的名词列写的是「大的」「小的」，先收作「大东西」「小东西」；如果它们其实是形容词，告诉我改到 `ad.`。
+2. `nem` 的 ad 列写「不，飞」，「飞」像误笔，暂只收「不」。
+3. `dem` 与 `nem` 的 K 列都写了 `'em`，否定词 `'em` 现在挂两条。
+4. `edem` 的「同非」按 ed（和）＋非 推成 NAND，其余 `orut` 或 / `orit` 或非 / `oret` 或同 已按 NOR/XNOR 对齐。
+5. `iz`（系动词，`Tem iz friz`）原词表没有，已补一条。
+6. `hopëdexmir` 的 `ë`（U+00EB）字体里没字形，26 键也打不出，现在词条能查到但没法用键盘输入。
 
-- **`hopëdexmir` 里的 `ë`（U+00EB）字体没这个字形**，26 键也打不出。要么改成 `e`，要么给字体加一个字、再给键盘加一个长按入口。
-- **同义词对**：`blij` / `bliy`（信任）、`Bifälim` / `Situbus`（不祥之地）、`ise` / `isu`。全留着，`note` 互相注明。
-- 带空格的词条（`ati quä`、`ribanp nuä`、`sqit nuä`、`hab ter`、`ees frig`、`nu ivand`、`vu grupo`、`vu rat`）要整串输入才命中；读音索引已忽略空格。
-- 原表没有系动词 `iz`（只在 Sheet2 例句里出现），已补。
+## 怎么继续改
 
-## 怎么继续填
-
-直接改字体仓库里的 `Tirvod/magicfont/tirafo-dictionary.json`，把 `"note": "释义待补（原表未填）"` 换成 `senses` 即可。App 运行时会自己去拉（缓存 6 小时），不用重装 APK。
-
-`freq` 不填默认 0，会排在后面；人称代词、水/猫/家这类常用词建议给 7～10。
+直接改字体仓库里的 `Tirvod/magicfont/tirafo-dictionary.json`。App 运行时自己拉（缓存 6 小时），不重装 APK 也能生效；想马上生效就在键盘里下拉刷新或等缓存过期。
