@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TirafoVijenTej 键盘</string>
+    <string name="subtype_label">TirafoVijenTej</string>
+    <string name="settings_title">TirafoVijenTej 设置</string>
+    <string name="user_dict_title">用户词典</string>
+
+    <string name="sec_enable">启用</string>
+    <string name="enable_hint">输入法需要先在系统里打开，才能在键盘列表里选到它。</string>
+    <string name="btn_enable">去系统设置里启用</string>
+    <string name="btn_pick">选择当前输入法</string>
+
+    <string name="sec_mode">模式</string>
+    <string name="mode_hint">映射：输出真实字符（a、1、中…），文字可复制、可检索。\n私用区：输出 U+E000 起的私用区码位，和别的拉丁文字互不干扰。</string>
+    <string name="label_default_mode">默认模式</string>
+
+    <string name="sec_keyboard">键盘外观</string>
+    <string name="cb_font">用 Tirafo 字形显示键帽</string>
+    <string name="cb_font_hint">关闭后键帽显示普通拉丁字母，字形仍会照常输出。</string>
+    <string name="cb_vibrate">按键振动</string>
+    <string name="cb_sound">按键音</string>
+    <string name="cb_learn">自动记忆我打过的词</string>
+
+    <string name="sec_dict">词典</string>
+    <string name="label_dict_base">词典源地址</string>
+    <string name="dict_base_hint">网上词典按「地址 + 语言-dictionary.json」取文件，例如 …/tirafo-dictionary.json。</string>
+    <string name="btn_save_base">保存地址</string>
+    <string name="btn_reset_base">恢复默认</string>
+    <string name="label_dict_langs">启用哪些语言的词典</string>
+    <string name="btn_refresh_dict">立即刷新网上词典</string>
+    <string name="label_dict_status">词典状态</string>
+
+    <string name="sec_userdict">用户词典</string>
+    <string name="btn_user_dict">管理用户词典</string>
+
+    <string name="sec_about">关于</string>
+    <string name="about_font">字体：TirafoVijenTej（96 个手绘字形，单色）</string>
+    <string name="about_version">版本 1.0.0 · 无第三方依赖 · 离线可用</string>
+
+    <string name="user_dict_empty">还没有词。打几个词，或者点「+ 添加」。</string>
+    <string name="btn_add">＋ 添加</string>
+    <string name="btn_clear">清空</string>
+    <string name="btn_export">导出到剪贴板</string>
+    <string name="btn_import">从剪贴板导入</string>
+    <string name="hint_filter">筛选…</string>
+</resources>
