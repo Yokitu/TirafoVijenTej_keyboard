@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tirafo 键盘"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#15171C" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="14dp"
+            android:textSize="13sp"
+            android:textColor="#5B6472"
+            android:text="正在读取状态…" />
+
+        <Button
+            android:id="@+id/btnEnable"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="① 在系统里启用本输入法" />
+
+        <Button
+            android:id="@+id/btnPick"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="② 切换到本输入法" />
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="默认模式" />
+
+        <Spinner
+            android:id="@+id/spinnerMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="12sp"
+            android:textColor="#8B95A5"
+            android:text="映射模式输出真实字符（a、1、，），私用区模式输出 U+E0xx。键盘上随时可以用「映射 / 私用」按钮切换。" />
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="手感" />
+
+        <CheckBox
+            android:id="@+id/cbFont"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="键帽显示 Tirafo 字形（关掉就是普通拉丁字母）" />
+
+        <CheckBox
+            android:id="@+id/cbVibrate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="按键震动" />
+
+        <CheckBox
+            android:id="@+id/cbSound"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="按键音" />
+
+        <CheckBox
+            android:id="@+id/cbLearn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="记住打过的词（写入用户词典）" />
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="词典地址" />
+
+        <EditText
+            android:id="@+id/etBase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textUri"
+            android:hint="https://…/Tirvod/magicfont/"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnSaveBase"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="保存地址" />
+
+            <Button
+                android:id="@+id/btnResetBase"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="恢复默认" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="启用的词典" />
+
+        <CheckBox
+            android:id="@+id/cbLangTirafo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="tirafo（Tirafo 语）" />
+
+        <CheckBox
+            android:id="@+id/cbLangEn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="en（英语）" />
+
+        <CheckBox
+            android:id="@+id/cbLangZh"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="zh（中文）" />
+
+        <Button
+            android:id="@+id/btnRefresh"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="立即刷新词典" />
+
+        <TextView
+            android:id="@+id/tvDictStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textColor="#5B6472"
+            android:layout_marginTop="2dp"
+            android:text="—" />
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="用户词典" />
+
+        <Button
+            android:id="@+id/btnUserDict"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="打开用户词典（查看 / 导出 / 导入）" />
+
+        <TextView
+            android:id="@+id/tvAbout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:textSize="12sp"
+            android:textColor="#8B95A5"
+            android:text="TirafoVijenTej 键盘 · 字形来自手绘 SVG，字体三套：Mapping / PUA / MappingPUA。\n词典文件由你自己维护，放在仓库 Tirvod/magicfont/ 下。" />
+
+    </LinearLayout>
+</ScrollView>
