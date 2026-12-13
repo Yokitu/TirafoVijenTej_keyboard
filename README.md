@@ -31,6 +31,15 @@
 gradle wrapper --gradle-version 8.7
 ```
 
+## 直接下 APK（不用自己构建）
+
+每次 push 到 `main`，GitHub Actions 会自动构建 debug APK 并挂到 Release：
+
+- 下载页：<https://github.com/Yokitu/TirafoVijenTej_keyboard/releases>
+- 里面最新的 `app-debug.apk` 手机上点开就能装
+
+工作流在 [.github/workflows/android-build.yml](.github/workflows/android-build.yml)，直接用服务器上的 Gradle 8.7 构建，不依赖仓库里缺失的 `gradle-wrapper.jar`；同一份产物也会留在对应那次 Actions 运行的 Artifacts 里。
+
 ## 装到手机上
 
 1. 安装 APK。
@@ -77,6 +86,7 @@ app/src/main/assets/
   fonts/tirafo.ttf.b64
   dict/{tirafo,en,zh}.json
 docs/dictionary-format.md
+.github/workflows/android-build.yml
 ```
 
 ## 许可
