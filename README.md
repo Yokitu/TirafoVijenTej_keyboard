@@ -40,6 +40,8 @@ gradle wrapper --gradle-version 8.7
 
 工作流在 [.github/workflows/android-build.yml](.github/workflows/android-build.yml)，直接用服务器上的 Gradle 8.7 构建，不依赖仓库里缺失的 `gradle-wrapper.jar`；同一份产物也会留在对应那次 Actions 运行的 Artifacts 里。
 
+构建前还会自动去字体仓库拉一次 `en` / `zh` / `tirafo` 三份词典塞进 APK：**改线上词典就等于改 APK 里的词库**，不用动这里的源码。拉下来有变化会自动回写本仓库，提交信息带 `[skip ci]`，不会再多跑一轮。
+
 ## 装到手机上
 
 1. 安装 APK。
@@ -64,7 +66,13 @@ https://raw.githubusercontent.com/Yokitu/TiryWebsite/main/Tirvod/magicfont/
 文件名规则 `<语言>-dictionary.json`，已有 `tirafo`、`en`、`zh` 三份。
 **格式说明见 [docs/dictionary-format.md](docs/dictionary-format.md)**，完整示例见 `docs/tirafo-dictionary.example.json`。
 
-App 内置了 `en` / `zh` 的初始词库（各 70 条左右），所以断网第一次装也有东西可查；`tirafo` 那份等你写。
+App 内置的初始词库：`zh` 308 条（高频日常词，词性统一用 `n.` `v.` `adj.` 这类缩写）、`en` 71 条，断网第一次装也有东西可查。查词支持三种写法（前两个都忽略大小写与全半角）：
+
+- **打汉字**：直接打 `你`，精确命中排第一，其余按频次和词长排；
+- **打拼音**：连写或带空格都行 —— `nihao` 与 `ni hao` 都能查到 `你好`；
+- **打 Tirafo**：用私用区码位或映射字符输入，先归一化再查。
+
+`tirafo` 那份等你写（404 时静默回退到内置的空占位，不会报错）。
 
 ## 目录
 
@@ -84,7 +92,7 @@ app/src/main/java/top/itlaozai/tirafoime/
 app/src/main/assets/
   glyphs.json         95 条字形元数据
   fonts/tirafo.ttf.b64
-  dict/{tirafo,en,zh}.json
+  dict/{tirafo,en,zh}.json   zh 308 条 / en 71 条 / tirafo 待写
 docs/dictionary-format.md
 .github/workflows/android-build.yml
 ```
