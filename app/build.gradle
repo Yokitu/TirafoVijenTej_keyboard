@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'top.itlaozai.tirafoime'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "top.itlaozai.tirafoime"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // 字体以纯文本 base64 放在 assets 里，构建时原样打包
+    androidResources {
+        noCompress 'ttf'
+    }
+}
+
+// 本项目刻意不引入任何第三方依赖：只使用 Android framework API，
+// 这样在无网络的机器上也能直接 assembleDebug。
+dependencies {
+}
