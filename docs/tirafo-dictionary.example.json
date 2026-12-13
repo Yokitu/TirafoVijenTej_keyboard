@@ -1,0 +1,48 @@
+{
+  "format": "tirafo-dictionary/1",
+  "language": "tirafo",
+  "label": "Tirafo 语 → 中文",
+  "version": "1.0.0",
+  "updated": "2026-12-13",
+  "license": "CC BY 4.0",
+  "author": "Yokitu",
+  "homepage": "https://tiry.itlaozai.top/",
+  "script": "tirafo",
+  "note": "下面三条只是格式示例，正式文件请把 entries 换成你自己的词条。",
+  "entries": [
+    {
+      "word": "tirafo",
+      "reading": "ti-ra-fo",
+      "pos": "n.",
+      "senses": [
+        {"zh": "提拉福语（这门语言本身）", "en": "the Tirafo language", "note": "专名"}
+      ],
+      "examples": [
+        {"text": "tirafo vijen tej", "zh": "提拉福的语言文字"}
+      ],
+      "alias": ["tirafo-语"],
+      "tags": ["专名", "语言"],
+      "freq": 10
+    },
+    {
+      "word": "vijen",
+      "reading": "vi-jen",
+      "pos": "n.",
+      "senses": [
+        {"zh": "字；文字", "en": "character; script"}
+      ],
+      "tags": ["核心词"],
+      "freq": 8
+    },
+    {
+      "word": "tej",
+      "reading": "tej",
+      "pos": "part.",
+      "senses": [
+        {"zh": "的（所属助词）", "en": "possessive particle"}
+      ],
+      "tags": ["语法"],
+      "freq": 8
+    }
+  ]
+}
