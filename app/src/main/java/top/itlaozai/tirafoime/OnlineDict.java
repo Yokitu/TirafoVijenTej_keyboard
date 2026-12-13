@@ -199,13 +199,15 @@ public final class OnlineDict {
         List<Entry> out = new ArrayList<Entry>();
         String norm = glyphs.normalize(q == null ? "" : q.trim());
         if (norm.length() == 0) return out;
+        // 读音查询要忽略空格、连字符：打 "nihao" 也要能查到 "ni hao"
+        String rn = squash(norm);
 
         HashSet<String> seen = new HashSet<String>();
         synchronized (lock) {
             for (Map.Entry<String, TreeMap<String, Entry>> e : index.entrySet()) {
                 collect(e.getValue(), norm, limit, out, seen);
                 TreeMap<String, Entry> r = byReading.get(e.getKey());
-                if (r != null) collect(r, norm, limit, out, seen);
+                if (r != null) collect(r, rn, limit, out, seen);
             }
         }
         final String normNow = norm;
@@ -221,6 +223,18 @@ public final class OnlineDict {
         });
         if (out.size() > limit) return new ArrayList<Entry>(out.subList(0, limit));
         return out;
+    }
+
+    /** 去掉空格、连字符、撑号等分隔符，专供读音索引使用。 */
+    private static String squash(String s) {
+        if (s == null) return "";
+        StringBuilder sb = new StringBuilder(s.length());
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == ' ' || c == '-' || c == '\'' || c == '\u00b7' || c == '\u2019') continue;
+            sb.append(c);
+        }
+        return sb.toString();
     }
 
     private void collect(TreeMap<String, Entry> map, String prefix, int limit,
@@ -257,7 +271,7 @@ public final class OnlineDict {
                 if (e.word.length() == 0) continue;
                 if (!map.containsKey(e.norm)) map.put(e.norm, e);
                 if (e.reading.length() > 0) {
-                    String rn = glyphs.normalize(e.reading);
+                    String rn = squash(glyphs.normalize(e.reading));
                     if (rn.length() > 0 && !rm.containsKey(rn)) rm.put(rn, e);
                 }
                 JSONArray alias = o.optJSONArray("alias");

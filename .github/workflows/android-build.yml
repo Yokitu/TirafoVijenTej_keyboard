@@ -1,6 +1,8 @@
 name: Build APK
 
-# 服务器上装一次 Gradle 8.7 直接构建，不依赖仓库里缺失的 gradle-wrapper.jar
+# 服务器上装一次 Gradle 8.7 直接构建，不依赖仓库里缺失的 gradle-wrapper.jar。
+# 构建前先拉 TiryWebsite 上的最新词典（改线上词典就不用改 APK 源码），
+# 拉下来有变化就回写本仓库，并用 [skip ci] 避免回写再触发一次构建。
 on:
   push:
     branches: [main]
@@ -22,6 +24,38 @@ jobs:
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
+
+      - name: 同步线上词典（TiryWebsite/Tirvod/magicfont）
+        run: |
+          base=https://raw.githubusercontent.com/Yokitu/TiryWebsite/main/Tirvod/magicfont
+          mkdir -p app/src/main/assets/dict
+          for lang in en zh tirafo; do
+            url="$base/$lang-dictionary.json"
+            code=$(curl -sS -L -o "/tmp/$lang.json" -w '%{http_code}' "$url") || code=000
+            if [ "$code" != "200" ]; then
+              echo "$lang-dictionary.json -> HTTP $code，保留仓库内置版本"
+              continue
+            fi
+            if python3 -c "import json;json.load(open('/tmp/$lang.json'))" 2>/dev/null; then
+              cp "/tmp/$lang.json" "app/src/main/assets/dict/$lang.json"
+              echo "$lang-dictionary.json 已同步（$(wc -c <"/tmp/$lang.json") 字节）"
+            else
+              echo "$lang-dictionary.json 不是合法 JSON，保留仓库内置版本"
+            fi
+          done
+
+      - name: 把同步后的词典回写仓库
+        if: github.event_name != 'pull_request'
+        run: |
+          if git diff --quiet -- app/src/main/assets/dict; then
+            echo "词典与线上一致，无需回写"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/assets/dict
+          git commit -m "dict: 同步线上词典（TiryWebsite/Tirvod/magicfont）[skip ci]"
+          git push
 
       - name: 安装 JDK 17
         uses: actions/setup-java@v4
